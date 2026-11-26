@@ -41,7 +41,7 @@ export default function Certifications() {
               <dl className="mt-5 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="font-semibold text-ink dark:text-white">{t('certifications.organization')}</dt>
-                  <dd className="mt-1 text-muted dark:text-slate-300">Coursera</dd>
+                  <dd className="mt-1 text-muted dark:text-slate-300">Google</dd>
                 </div>
                 <div>
                   <dt className="font-semibold text-ink dark:text-white">{t('certifications.date')}</dt>
