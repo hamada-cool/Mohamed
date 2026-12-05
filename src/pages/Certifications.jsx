@@ -5,7 +5,8 @@ const certificateImage = '/Certificates/certificate.png'
 const secondCertificateImage = '/Certificates/Certificate2.png'
 
 export default function Certifications() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const direction = language === 'ar' ? 'rtl' : 'ltr'
   const [activeCertificate, setActiveCertificate] = useState(0)
   const certificates = [
     {
@@ -39,7 +40,7 @@ export default function Certifications() {
   }
 
   return (
-    <section id="certifications" className="bg-[#e8eff8] dark:bg-dark-panel">
+    <section id="certifications" className="bg-[#e8eff8] dark:bg-dark-panel" dir={direction}>
       <div className="page-wrap section-pad">
         <div className="mb-10 grid gap-6 border-b border-line pb-10 dark:border-white/10 md:grid-cols-[1fr_.7fr] md:items-end md:gap-12">
           <div>
@@ -63,14 +64,14 @@ export default function Certifications() {
           tabIndex="0"
         >
           <div className="min-w-0">
-            <div className="overflow-hidden">
+            <div className="overflow-hidden" dir="ltr">
               <div
                 className="flex transition-transform duration-500 ease-in-out motion-reduce:transition-none"
                 style={{ transform: `translateX(-${activeCertificate * 100}%)` }}
                 aria-live="polite"
               >
                 {certificates.map((certificate) => (
-                  <article key={certificate.title} className="grid min-w-0 w-full shrink-0 gap-8 border border-line bg-white p-5 shadow-sm dark:border-white/10 dark:bg-dark-panel sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:items-center">
+                  <article key={certificate.title} dir={direction} className="grid min-w-0 w-full shrink-0 gap-8 border border-line bg-white p-5 shadow-sm dark:border-white/10 dark:bg-dark-panel sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:items-center">
                     <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-start">
                       <div className="grid size-14 place-items-center bg-blue-50 text-xl text-blue-700 dark:bg-blue-950/50 dark:text-blue-300" aria-hidden="true">
                         <svg
